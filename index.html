@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio de Sesión e Interfaz Principal</title>
+  <!-- Enlace al archivo CSS externo -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ================= PANTALLA 1: LOGIN ================= -->
+  <section id="login-screen" class="login-wrapper">
+    <div class="login-card">
+      <div class="login-header">
+        <h1>Bienvenido de nuevo</h1>
+        <p>Ingresa tus credenciales para acceder al panel</p>
+      </div>
+      
+      <form id="login-form">
+        <div class="form-group">
+          <label for="email">Correo electrónico</label>
+          <input type="email" id="email" placeholder="usuario@ejemplo.com" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="password">Contraseña</label>
+          <input type="password" id="password" placeholder="••••••••" required>
+        </div>
+        
+        <button type="submit" class="btn-primary">Iniciar Sesión</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= PANTALLA 2: INTERFAZ INICIAL ================= -->
+  <section id="dashboard-screen" class="dashboard-layout hidden">
+    <!-- Barra lateral -->
+    <aside class="sidebar">
+      <div class="brand">MiAplicación</div>
+      <ul class="nav-links">
+        <li><a href="#" class="active">Inicio</a></li>
+        <li><a href="#">Proyectos</a></li>
+        <li><a href="#">Mensajes</a></li>
+        <li><a href="#">Configuración</a></li>
+      </ul>
+      <button id="logout-btn" class="btn-logout">Cerrar Sesión</button>
+    </aside>
+
+    <!-- Área de contenido -->
+    <main class="main-content">
+      <header class="topbar">
+        <h1>Panel Principal</h1>
+        <div class="user-badge" id="user-display">usuario@ejemplo.com</div>
+      </header>
+
+      <div class="cards-grid">
+        <div class="stat-card">
+          <h3>Tareas Completadas</h3>
+          <div class="value">24</div>
+        </div>
+        <div class="stat-card">
+          <h3>Proyectos Activos</h3>
+          <div class="value">5</div>
+        </div>
+        <div class="stat-card">
+          <h3>Notificaciones</h3>
+          <div class="value">3</div>
+        </div>
+      </div>
+
+      <div class="welcome-banner">
+        <h2>¡Has iniciado sesión correctamente!</h2>
+        <p>Esta es tu interfaz inicial. Desde aquí puedes navegar por las distintas secciones utilizando el menú lateral o revisar tus métricas principales en la parte superior.</p>
+      </div>
+    </main>
+  </section>
+
+  <!-- ================= LÓGICA DE TRANSICIÓN ================= -->
+  <script>
+    const loginScreen = document.getElementById('login-screen');
+    const dashboardScreen = document.getElementById('dashboard-screen');
+    const loginForm = document.getElementById('login-form');
+    const logoutBtn = document.getElementById('logout-btn');
+    const emailInput = document.getElementById('email');
+    const userDisplay = document.getElementById('user-display');
+
+    // Al enviar el formulario de login
+    loginForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      userDisplay.textContent = emailInput.value;
+      loginScreen.classList.add('hidden');
+      dashboardScreen.classList.remove('hidden');
+    });
+
+    // Al hacer clic en cerrar sesión
+    logoutBtn.addEventListener('click', function() {
+      loginForm.reset();
+      dashboardScreen.classList.add('hidden');
+      loginScreen.classList.remove('hidden');
+    });
+  </script>
+
+</body>
+</html>
